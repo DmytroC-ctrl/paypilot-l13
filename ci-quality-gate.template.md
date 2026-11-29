@@ -109,14 +109,14 @@ env:
 
 *Лабораторна: крок 5 (release-шар) · ДЗ: етап 3 · Критерії 3 «Два шари за полем `gate`» і 6 «Периметр судді».*
 
-**Варіант запуску:** локальний прогін у периметрі (`make release`) + CI `workflow_dispatch` із `deploy: skipped` / приватний `self-hosted runner` *(залиште один)*
+**Варіант запуску:** локальний прогін у периметрі (Ollama `qwen2.5:7b`) + CI `workflow_dispatch` із `deploy: skipped`
 
 | Поле | Значення |
 | --- | --- |
 | Як задано тригер release-job'а | `workflow_dispatch` (`layer: release`) і `push` у гілку `release` |
 | Де запущено `release` | локально в периметрі (Ollama) + CI `eval-gate / release` → `deploy: skipped` |
-| Команда | `docker compose run --rm -e SET=l03 -e GATE=release -e JUDGE_BACKEND=ollama -e JUDGE_MODEL=qwen2.5:7b eval` |
-| Запуск у CI (посилання, `deploy: skipped` при RED) | <…> |
+| Команда | `docker compose run --rm -e SET=l03 -e GATE=release -e REPEAT=1 -e JUDGE_BACKEND=ollama -e JUDGE_MODEL=qwen2.5:7b eval` (`REPEAT=1` замість `runs: 5`, як у темі) |
+| Запуск у CI (посилання, `deploy: skipped` при RED) | [run 46313654988](https://github.com/DmytroC-ctrl/paypilot-l13/actions/runs/46313654988/job/141505492690) (`workflow_dispatch`, layer `release`): `daily` skipped · `release` failure (крок `Run eval gate (release)`, на GitHub-hosted runner немає Ollama) · `deploy` skipped, 0s |
 | `judge_model` у релізному звіті | `qwen2.5:7b` (локальний тег) |
 | Release-job не запускається від PR | так (`if: github.event_name == 'push' \|\| (workflow_dispatch && inputs.layer == 'release')`, `push` лише в гілку `release`; у PR #3 `release` — Skipped) |
 | Секрети хмарного судді у job'і `release` відсутні | так: суддя `JUDGE_BACKEND: ollama`, `JUDGE_MODEL: qwen2.5:7b`; ключі провайдера є лише в кроці `Bootstrap` (агент стенду), у крок прогону контуру передаються тільки `SET GATE PROFILE JUDGE_BACKEND JUDGE_MODEL OLLAMA_URL` |
@@ -125,7 +125,7 @@ env:
 
 | Поле | Значення |
 | --- | --- |
-| Де виконано прогін | локальна машина / сервер у периметрі (Ollama `qwen2.5:7b`) |
+| Де виконано прогін | локальна машина (Ollama `qwen2.5:7b`) |
 | Звіт (`reports/run-<…>.json` або `evals/gate_reference/report-release.json`) | `reports/release/run-20261129T214143Z.json` (`gate: release`, 7 кейсів, `REPEAT=1`: 5/7 passed, 2 failed, `exit 1`, elapsed 200.4s, $0.0056 агент, $0 суддя) |
 | `set_hash` / `prompt_version` / `judge_model` у звіті | `98ca5238d7c8` / `base.v1` / `qwen2.5:7b` |
 
