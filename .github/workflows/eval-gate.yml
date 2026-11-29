@@ -33,7 +33,7 @@ jobs:
       SET: l03
       GATE: daily
       PROFILE: clean
-      DEFECTS: ""
+      DEFECTS: "D19"
     steps:
       - uses: actions/checkout@v4
 
