@@ -88,7 +88,7 @@ env:
 | Місце, куди дописано `DEFECTS: "D19"` | блок `env` job'а `daily` у `.github/workflows/eval-gate.yml` |
 | PR (посилання, статус «закритий, не змерджений») | [PR #3](https://github.com/DmytroC-ctrl/paypilot-l13/pull/3) · закритий, не змерджений |
 | Кнопка «Merge» недоступна (PR заблокований) | так: `eval-gate / daily (pull_request)` Required · Failing after 2m, кнопка «Merge pull request» неактивна |
-| Артефакт звіту червоного прогону | `eval-report`, `reports/run-20261129T212233Z.json` (34/36, `exit 1`, elapsed 113.6s, tokens 274209, $0.0147) · <посилання на запуск> |
+| Артефакт звіту червоного прогону | `eval-report`, `reports/run-20261129T212233Z.json` (34/36, `exit 1`, elapsed 113.6s, tokens 274209, $0.0147) · [run 46310664578](https://github.com/DmytroC-ctrl/paypilot-l13/actions/runs/46310664578/job/141499349634?pr=3) |
 | Рядок `DEFECTS: D19` не потрапив у `main` | так (PR закрито без мерджу; у `main` `DEFECTS: ""`) |
 
 **Червоний кейс зі звіту:**
