@@ -24,7 +24,7 @@ docker compose run --rm -e SET=l03 -e GATE=daily -e PROFILE=clean -e DEFECTS=D19
 - `scripts/ci_bootstrap_stand.sh` — піднімає стенд і тести L11 у GitHub Actions.
 - `reports/run-*.json` та `reports/traces/` — звіти прогонів із шістьма полями порівнянності (`prompt_version`, `set_hash`, `profile`, `judge_model`, `rubric_version`, `elapsed`) і трейсами кейсів.
 - `evals/gate_reference/` — запасний еталонний пакет (`report-green.json`, `report-red.json`, `report-release.json`, `eval-gate.yml`, `gate-policy.reference.md`).
-- `ci-quality-gate.template.md` — шаблон артефакту L13 (Частина A → `docs/gate-evidence.md`, Частина B → `docs/gate-policy.md`).
+- `docs/gate-evidence.md` — доказ гейта L13 (прогноз, smoke і daily, звірка, червоний PR, release, декларація AI); `docs/gate-policy.md` — Gate Policy.
 
 ## Release-шар і права доступу
 
