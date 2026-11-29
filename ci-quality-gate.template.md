@@ -118,16 +118,16 @@ env:
 | Команда | `docker compose run --rm -e SET=l03 -e GATE=release -e JUDGE_BACKEND=ollama -e JUDGE_MODEL=qwen2.5:7b eval` |
 | Запуск у CI (посилання, `deploy: skipped` при RED) | <…> |
 | `judge_model` у релізному звіті | `qwen2.5:7b` (локальний тег) |
-| Release-job не запускається від PR | так / ні |
-| Секрети хмарного судді у job'і `release` відсутні | так / ні |
+| Release-job не запускається від PR | так (`if: github.event_name == 'push' \|\| (workflow_dispatch && inputs.layer == 'release')`, `push` лише в гілку `release`; у PR #3 `release` — Skipped) |
+| Секрети хмарного судді у job'і `release` відсутні | так: суддя `JUDGE_BACKEND: ollama`, `JUDGE_MODEL: qwen2.5:7b`; ключі провайдера є лише в кроці `Bootstrap` (агент стенду), у крок прогону контуру передаються тільки `SET GATE PROFILE JUDGE_BACKEND JUDGE_MODEL OLLAMA_URL` |
 
 **Звіт локального релізного прогону:**
 
 | Поле | Значення |
 | --- | --- |
 | Де виконано прогін | локальна машина / сервер у периметрі (Ollama `qwen2.5:7b`) |
-| Звіт (`reports/run-<…>.json` або `evals/gate_reference/report-release.json`) | <шлях> |
-| `set_hash` / `prompt_version` / `judge_model` у звіті | <…> / <…> / `qwen2.5:7b` |
+| Звіт (`reports/run-<…>.json` або `evals/gate_reference/report-release.json`) | `reports/release/run-20261129T214143Z.json` (`gate: release`, 7 кейсів, `REPEAT=1`: 5/7 passed, 2 failed, `exit 1`, elapsed 200.4s, $0.0056 агент, $0 суддя) |
+| `set_hash` / `prompt_version` / `judge_model` у звіті | `98ca5238d7c8` / `base.v1` / `qwen2.5:7b` |
 
 ---
 
