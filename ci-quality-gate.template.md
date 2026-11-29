@@ -33,12 +33,12 @@
 
 | Перевірка | Посилання / доказ | Результат |
 | --- | --- | --- |
-| Smoke: `docker compose run --rm eval --dry-run` на PR зелений | <посилання на запуск> | так / ні |
-| Що надрукував `--dry-run` (кейсів / викликів) | <наприклад, 36 кейсів `l03`, 36 викликів агента, 0 судді> | — |
-| Секрет провайдера (`OPENROUTER_API_KEY` / `ANTHROPIC_API_KEY` / `OPENAI_API_KEY`) додано в репозиторій | — | так / ні |
-| Повний daily-прогін `SET=l03 GATE=daily` зелений, код 0 | <посилання на запуск> | так / ні |
-| На кроці запуску контуру немає `continue-on-error` і `\|\| true` | <рядок YAML> | так / ні |
-| У daily-job'і немає кейсів із `runs: 5` чи `assertion: judge` | <як перевірили: вивід `--dry-run` або `sets/l03.jsonl`> | так / ні |
+| Smoke: `docker compose run --rm eval --dry-run` на PR зелений | [run 46303463840, крок Smoke check](https://github.com/DmytroC-ctrl/paypilot-l13/actions/runs/46303463840/job/141473398498) | так |
+| Що надрукував `--dry-run` (кейсів / викликів) | `SET l03 GATE daily set_hash 473130ffc685`: 36 кейсів `l03` (daily 36, release 0), 36 викликів агента, 0 судді; unit-тести L11: manual 7, generated 40; «нічого не викликано» | — |
+| Секрет провайдера (`OPENROUTER_API_KEY` / `ANTHROPIC_API_KEY` / `OPENAI_API_KEY`) додано в репозиторій | — | так (`ANTHROPIC_API_KEY`; додано після першого запуску) |
+| Повний daily-прогін `SET=l03 GATE=daily` зелений, код 0 | перший запуск без секрету: [23/36 passed, 13 failed, `exit 1`](https://github.com/DmytroC-ctrl/paypilot-l13/actions/runs/46303463840/job/141473398498); після додавання секрету: [36/36 passed, 0 failed, `exit 0`, elapsed 127.9s, calls 36, tokens 276032, $0.0151](https://github.com/DmytroC-ctrl/paypilot-l13/actions/runs/46303463840/job/141476376060) | так |
+| На кроці запуску контуру немає `continue-on-error` і `\|\| true` | `run: docker compose run --rm -e SET -e GATE -e PROFILE -e DEFECTS eval`; `exit 1` зробив крок і job червоними | так |
+| У daily-job'і немає кейсів із `runs: 5` чи `assertion: judge` | вивід `--dry-run`: release 0, суддя 0 | так |
 | PR `ci/eval-gate` змерджено в `main` перед кроком 4 | <посилання> | так / ні |
 
 **Блок `env` daily-job'а:**
@@ -50,7 +50,7 @@ env:
   DEFECTS: ""
 ```
 
-**Якщо job був червоним без червоних кейсів — що виправили:** <змінна / секрет / залежність>
+**Якщо job був червоним без червоних кейсів — що виправили:** секрет. Без секрету провайдера стенд піднявся з `LLM_PROVIDER=mock` (`tokens=76251 $0.0000`): 13 текстових кейсів (`contains` / `regex`) впали, бо mock не генерує текст відповіді, а `numeric` і `tool_result_*` пройшли. Виправлення — додати секрет провайдера.
 
 ---
 
