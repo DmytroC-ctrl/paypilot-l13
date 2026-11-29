@@ -39,7 +39,7 @@
 | Повний daily-прогін `SET=l03 GATE=daily` зелений, код 0 | перший запуск без секрету: [23/36 passed, 13 failed, `exit 1`](https://github.com/DmytroC-ctrl/paypilot-l13/actions/runs/46303463840/job/141473398498); після додавання секрету: [36/36 passed, 0 failed, `exit 0`, elapsed 127.9s, calls 36, tokens 276032, $0.0151](https://github.com/DmytroC-ctrl/paypilot-l13/actions/runs/46303463840/job/141476376060) | так |
 | На кроці запуску контуру немає `continue-on-error` і `\|\| true` | `run: docker compose run --rm -e SET -e GATE -e PROFILE -e DEFECTS eval`; `exit 1` зробив крок і job червоними | так |
 | У daily-job'і немає кейсів із `runs: 5` чи `assertion: judge` | вивід `--dry-run`: release 0, суддя 0 | так |
-| PR `ci/eval-gate` змерджено в `main` перед кроком 4 | <посилання> | так / ні |
+| PR `ci/eval-gate` змерджено в `main` перед кроком 4 | [PR #1](https://github.com/DmytroC-ctrl/paypilot-l13/pull/1), merge-коміт `3687d2b` | так |
 
 **Блок `env` daily-job'а:**
 
